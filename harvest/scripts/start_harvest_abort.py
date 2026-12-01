@@ -78,6 +78,7 @@ from threading import Condition
 from contextlib import contextmanager
 from enum import Enum
 from pathlib import Path
+import copy
 
 
 class ControllerState(str, Enum):
@@ -462,7 +463,8 @@ class StartHarvestAbort(Node):
             m.action = Marker.ADD
             m.scale.x = m.scale.y = m.scale.z = 2.0 * APPLE_MARKER_DEFAULT_RADIUS
             m.color.r = 1.0; m.color.a = 1.0
-            m.pose = pose
+            m.pose = copy.deepcopy(pose)
+            m.pose.position.z = m.pose.position.z + 0.02
             arr.markers.append(m)
         self.apple_marker_pub.publish(arr)
 
